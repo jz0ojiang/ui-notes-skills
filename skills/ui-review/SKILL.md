@@ -10,7 +10,8 @@ For whole-page visual structure inspection via skeleton and squint screenshots, 
 ## Core discipline
 
 - **Report before editing**: in a review, output ranked findings first and wait for the user to pick what to fix (unless they explicitly asked to fix directly).
-- **Improve, never redesign**: preserve the host product's palette, typography, density, and tone; snap fixes to existing tokens. A style choice you merely disagree with is not a finding.
+- **Scale to change size**: run a fast single-pass check for small local tweaks; for full pages or multi-step flows, pair this bad-case sweep with `ui-audit` (whole-page visual structure) and `make-ui-obvious` (blind task walkthrough) rather than stretching one pass to cover everything.
+- **Existing vs. new surface**: on existing products, improve without redesigning — anchor findings to the host's existing tokens, `DESIGN.md`, density, and conventions, and do not flag mere style preferences. On greenfield pages, also verify clear primary focal hierarchy and complete empty/loading/error states.
 - **Evidence or it did not happen**: every finding cites its location, observed state vs expected target, and case slug. List anything you could not run or render under `Not verified`.
 
 ## 0. Scope and Scene Inventory

@@ -51,8 +51,13 @@ function applyUiAuditFilter(mode) {
 
 ## 2. Inspect Each Shot for Its Own Signals
 
+For a whole-page build or major redesign, prefer dispatching an **isolated blind review** when a vision-capable subagent is available: hand over only the three screenshots, viewport size, and product constraints — never source code, implementation rationales, or prior scores. Skip isolated dispatch for minor tweaks; if no isolated reviewer is available, inspect the shots yourself and note `not independently blind-reviewed` under `Not verified`.
+
 Compare the filtered shots side by side with the original shot so intentional charts, avatars, or photography are never misread as clutter:
 
+- **3-Second First-Impression Gate (Check First)**:
+  - Look at Squint Blur and Skeleton X-Ray first and state in one sentence what the primary focal subject is and where the main action lives.
+  - If the focal subject or primary action cannot be named within 3 seconds, or body copy is unreadable at 100% scale on the original render, flag it immediately as a **P0** finding ahead of spacing or polish notes.
 - **From Skeleton X-Ray**:
   - **Density & proximity**: check whether blocks pack into a uniform brick wall, whether container padding exceeds child gap, and whether gaps between groups are clearly wider than gaps within a group.
   - **Alignment axes**: check topbar alignment between sidebar and main content, left edges of section headers vs icons/items, and row baselines across adjacent cards.
@@ -65,7 +70,7 @@ Compare the filtered shots side by side with the original shot so intentional ch
 
 ## 3. Report Ranked Structural Findings
 
-Output findings before editing product code (unless asked to fix directly). For each confirmed finding, state:
+Output findings before editing product code (unless asked to fix directly). Put any P0 first-impression or readability blockers first, then cap remaining structural findings to the top 3–5 issues that most affect breathing room and hierarchy so minor tweaks do not drown out root causes. For each confirmed finding, state:
 
 - **Severity** (`P0` unreadable/broken hierarchy → `P1` clear misalignment, competing focal points, or heavy nesting → `P2` minor density polish)
 - **Where** (region/component + which shot exposed it: skeleton, squint, or both)
